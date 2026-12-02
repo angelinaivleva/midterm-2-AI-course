@@ -41,9 +41,9 @@ workflow	0.2373	375
 
 ### 1e. Decision (at most 150 words)
 
-Chosen design (agent / workflow / hybrid):
+Chosen design (agent / workflow / hybrid): agent
 
-(Your decision, using cost, intervals, the invoice types and reliability. Say what you give up.)
+The two intervals don't overlap. The agent is between 0.912 and 1.000, and the workflow is between 0.598 and 0.858. So the agent really earned its autonomy, and we checked this on a measured task.The workflow makes most of its mistakes on messy invoices. It got only 5 out of 12 right, and that's its worst type. It also has some problems with USD invoices (10 out of 12). For KZT invoices I don't see a real difference: the workflow got 15/16 and the agent got 16/16. So I think it's worth testing a hybrid later, where only KZT invoices go through the workflow. But we need a bigger KZT sample first. Right now this hybrid would save 2251 USD per year. The problem is that if the 1/16 error rate stays the same, we would get about 37 wrong invoices every night.Using only the agent costs 7398 USD per year. That's 5627 USD more than the workflow. But for this money we get about 375 fewer wrong invoices per night, so one avoided mistake costs only about 0.04 USD. Of course, I lose some things too. I pay more money, the path is not fixed and predictable anymore, and there are more ways to attack the system. That's why the agent should only run inside a stricter harness. Also, 40 out of 40 doesn't mean it's perfect. The lower bound is 0.912, so we could still get about 131 wrong invoices per night.
 
 ## Part 2: The harness that says no
 
