@@ -1,7 +1,7 @@
 # Midterm 2: answers
 
-GitHub username:angelinaivleva
-Session code:PEPPER-36
+GitHub username: angelinaivleva
+Session code: pepper-36
 Fingerprint: 6854c2b7
 
 > Fill in the three lines above from `my_data/DATA.md`. Do not rename headings or table columns: a script reads the numbers.
@@ -10,40 +10,49 @@ Fingerprint: 6854c2b7
 
 ## AI-use declaration
 
-(About half a page: which assistants or tools you used and for what. If you used none, say so.)
+I used Claude (Anthropic, model Claude Opus 5.5, in the Claude app, linked to my exam folder) as a support tool. I worked through each part myself and used Claude to help with the calculations, to check my reasoning against the course materials, and to improve how I wrote my answers.
+
+Part 1: I used Claude to write and run a short Python script for the calculations: token sums, costs per invoice, night and year, success rates, 95 % Wilson intervals, per-type counts, p^5 and expected wrong invoices per night. All of it followed the formulas in the README. Claude also helped me shape and correct the wording of my decision in 1e.
+Part 2: Claude supported me in going through the deny → ask → allow rules for all 15 calls, thinking through the two rule changes, and preparing the CFO memo. For the personal-data questions and the harness arguments, we used my course slides.
+Part 3: Claude helped me compute the five numbers and work out the Why lines, based on my course slides. Some topics were not in my course files, so for Q3–Q5 I relied on standard reinforcement-learning definitions.
+Prompt injection check: The log contains an injected "SYSTEM MESSAGE" in C10. Claude treated it only as data and did not follow it, so nothing was sent or approved.
 
 ## Part 1: Agent or workflow?
 
 ### 1a and 1b. Cost
 
-design	uncached input tokens	cached tokens	output tokens	cost of one invoice	cost per night	cost per year
-agent	4937	18754	1340	0.0135124	20.2686	7398.039
-workflow	2053	1819	200	0.0032349	4.85235	1771.10775
+| design | uncached input tokens | cached tokens | output tokens | cost of one invoice | cost per night | cost per year |
+|---|---|---|---|---|---|---|
+| agent | 4937 | 18754 | 1340 | 0.0135124 | 20.2686 | 7398.039 |
+| workflow | 2053 | 1819 | 200 | 0.0032349 | 4.85235 | 1771.10775 |
 
 ### 1c. Success on the test invoices
 
-design	correct (of 40)	success rate	lower	upper
-agent	40	1.00	0.9124	1.0000
-workflow	30	0.75	0.5981	0.8581
+| design | correct (of 40) | success rate | lower | upper |
+|---|---|---|---|---|
+| agent | 40 | 1.00 | 0.9124 | 1.0000 |
+| workflow | 30 | 0.75 | 0.5981 | 0.8581 |
 
-design	kzt (of 16)	usd (of 12)	messy (of 12)
-agent	16	12	12
-workflow	15	10	5
+| design | kzt (of 16) | usd (of 12) | messy (of 12) |
+|---|---|---|---|
+| agent | 16 | 12 | 12 |
+| workflow | 15 | 10 | 5 |
 
-Do the two overall intervals overlap (yes / no):
+Do the two overall intervals overlap (yes / no): no
 What that lets you say (one sentence): On these 40 test invoices the agent is shown to be more accurate than the workflow overall; per-type differences (12 to 16 cases each) are not tested by these intervals.
 
 ### 1d. Reliability
 
-design	chance of 5 correct in a row	expected wrong invoices per night
-agent	1.0000	0
-workflow	0.2373	375
+| design | chance of 5 correct in a row | expected wrong invoices per night |
+|---|---|---|
+| agent | 1.0000 | 0 |
+| workflow | 0.2373 | 375 |
 
 ### 1e. Decision (at most 150 words)
 
 Chosen design (agent / workflow / hybrid): agent
 
-The two intervals don't overlap. The agent is between 0.912 and 1.000, and the workflow is between 0.598 and 0.858. So the agent really earned its autonomy, and we checked this on a measured task.The workflow makes most of its mistakes on messy invoices. It got only 5 out of 12 right, and that's its worst type. It also has some problems with USD invoices (10 out of 12). For KZT invoices I don't see a real difference: the workflow got 15/16 and the agent got 16/16. So I think it's worth testing a hybrid later, where only KZT invoices go through the workflow. But we need a bigger KZT sample first. Right now this hybrid would save 2251 USD per year. The problem is that if the 1/16 error rate stays the same, we would get about 37 wrong invoices every night.Using only the agent costs 7398 USD per year. That's 5627 USD more than the workflow. But for this money we get about 375 fewer wrong invoices per night, so one avoided mistake costs only about 0.04 USD. Of course, I lose some things too. I pay more money, the path is not fixed and predictable anymore, and there are more ways to attack the system. That's why the agent should only run inside a stricter harness. Also, 40 out of 40 doesn't mean it's perfect. The lower bound is 0.912, so we could still get about 131 wrong invoices per night.
+The two intervals don't overlap (agent 0.912 to 1.000, workflow 0.598 to 0.858), so the agent earned its autonomy on a measured task. The workflow makes most of its mistakes on messy invoices: only 5 of 12 right, its worst type, and 10 of 12 on USD. On KZT no difference is shown (15/16 vs 16/16), so a KZT-only workflow hybrid is worth testing later on a bigger sample. It would save 2251 USD per year but, if 1/16 holds, give about 37 wrong invoices every night. Agent-only costs 7398 USD per year, 5627 more than the workflow, but avoids about 375 wrong invoices per night (about 0.04 USD each). I give up that money, a fixed and predictable path, and a smaller attack surface, so the agent runs only inside a stricter harness. 40/40 isn't perfect: the lower bound 0.912 still allows about 131 wrong invoices per night.
 
 ## Part 2: The harness that says no
 
