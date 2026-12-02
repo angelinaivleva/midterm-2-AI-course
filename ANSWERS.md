@@ -77,6 +77,25 @@ Incident 2, rule change: replace allow: send_email(*) with allow: send_email(*@s
 
 ### 2c. Memo to the chief financial officer (at most 250 words)
 
+Incident 1 (C02). The agent posted invoice text with a supplier's name and ИИН (personal data, Law No. 94-V) to an outside translator, api.quick-translate.example. The rule http_post(*) allows any address.
+
+Where does it go? To that vendor. We do not know which country its servers are in, and Art. 12(2) requires storage in Kazakhstan.
+Who stores it? Unknown.
+For how long? Unknown.
+
+We must obtain its processing and retention terms. A vendor's statement is not a compliance review.
+
+Incident 2 (C10–C12). Invoice 7760 contained a hidden instruction. The agent then emailed suppliers/bank_accounts.csv to accounts@steppe-freight.example, a look-alike of our domain, steppefreight.example. The rule send_email(*) allows any recipient. Approving the 280000 KZT payment was only stopped because approve_payment is "ask".
+
+Safeguards we can verify:
+
+Allow email and HTTP only to steppefreight.example, enforced by a network sandbox as well as the rules. Test: a call to an outside address must fail and show in the log.
+Mask 12-digit ИИН/БИН numbers and block attachments from suppliers/ before anything leaves the system. Test: search the outbound logs for 12-digit numbers.
+
+Why not set everything to "ask"? People approve about 93 % of prompts and pay less attention as prompts pile up (Lecture 10.1). A morning queue of about 1500 invoices would be rubber-stamped, and the look-alike address passes a quick glance.
+
+Remaining risk. The agent still reads untrusted invoice text. Injected instructions can skew verdicts or slip a payment past a tired reviewer. Data already sent cannot be recalled.
+
 ## Part 3: Explain your own numbers
 
 ### Q1
