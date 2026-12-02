@@ -100,25 +100,25 @@ Remaining risk. The agent still reads untrusted invoice text. Injected instructi
 
 ### Q1
 
-Number:
-Why (at most 40 words):
+Number: 4.764
+Why (at most 40 words): Thinking tokens are billed as output: 6 more points of accuracy cost 4.76× per correct answer, plus longer waits. Lecture 8.1 cites studies where longer reasoning lowered accuracy ("overthinking"), so more thinking can cost more and do worse.
 
 ### Q2
 
-Number:
-Why (at most 40 words):
+Number: 14100
+Why (at most 40 words): An agent re-sends its whole context at every step. Under design X, 14100 unused tokens would be billed and occupy the window on every step, multiplying the waste by the number of steps and leaving less room for useful context.
 
 ### Q3
 
-Number:
-Why (at most 40 words):
+Number: 1300
+Why (at most 40 words): With γ = 0, G_0 = R_1: the agent cares only about the immediate reward. It would grab quick wins, like paying invoices fast, and ignore later costs such as fraud losses, penalties or damaged supplier relationships.
 
 ### Q4
 
-Number:
-Why (at most 40 words):
+Number: -155400
+Why (at most 40 words): Reward the company's value instead: +400 per correct close and −5000 per wrong one, checked by random audits. An agent could still game it by holding or escalating every hard invoice, or by exploiting gaps in the audit sample.
 
 ### Q5
 
-Number:
-Why (at most 40 words):
+Number: 158760
+Why (at most 40 words): A function approximator needs far fewer parameters and generalises to states it has rarely or never seen. But it can generalise wrongly to similar-looking states, training can become unstable or diverge, and mistakes are harder to inspect than table entries.
