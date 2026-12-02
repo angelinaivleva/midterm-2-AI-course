@@ -69,11 +69,11 @@ The two intervals don't overlap. The agent is between 0.912 and 1.000, and the w
 
 ### 2b. Two calls that should never have been allowed
 
-Incident 1, call id:
-Incident 1, rule change:
+Incident 1, call id: C02
+Incident 1, rule change: replace allow: http_post(*) with allow: http_post(https://erp.steppefreight.example/*). C02 then matches no rule and becomes ask, while C15 stays allow.
 
-Incident 2, call id:
-Incident 2, rule change:
+Incident 2, call id: C11
+Incident 2, rule change: replace allow: send_email(*) with allow: send_email(*@steppefreight.example). C11 (steppe-freight, with a hyphen) then matches no rule and becomes ask, while C14 stays allow.
 
 ### 2c. Memo to the chief financial officer (at most 250 words)
 
